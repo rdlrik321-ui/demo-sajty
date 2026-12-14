@@ -124,43 +124,9 @@
       width: 92%;
       text-align: center;
       text-transform: uppercase;
-      font-size: clamp(12px, 1vw, 18px);
-      letter-spacing: .12em;
-      line-height: 1.2;
-    }
-    .intro-title svg {
-      display: block;
-      width: min(52vw, 104svh);
-      margin: clamp(10px, 1.2vw, 22px) auto 0;
-      fill: currentColor;
-      fill-rule: evenodd;
-      filter: drop-shadow(0 1px 5px #43090940);
-    }
-    .intro-count {
-      font-size: .73em;
-      font-variant-numeric: tabular-nums;
-      transform: translateY(-.4em);
-      margin-left: -.45em;
-    }
-    .intro-pick {
-      position: absolute;
-      bottom: calc(max(18px, 3svh) + 8px);
-      left: clamp(16px, 2vw, 36px);
-      display: inline-flex;
-      align-items: center;
-      gap: .55em;
-      font-size: clamp(14px, 1vw, 18px);
-      text-shadow: inherit;
-    }
-    .intro-pick svg { width: 1.15em; height: 1.15em; }
-    @media (max-width: 760px) {
-      .intro-title svg { width: min(86vw, 112svh); }
-    }
-    @media (max-width: 390px) {
-      .intro-pick { font-size: 13px; gap: .3em; }
-    }
-    @media (max-width: 340px) {
-      .intro-pick svg { display: none; }
+      font-size: clamp(17px, 1.8vw, 36px);
+      line-height: 1.1;
+      text-wrap: balance;
     }
     .bloom {
       position: absolute;
@@ -175,7 +141,7 @@
       .animated .intro-photo {
         transform: scale(var(--zoom, 1));
       }
-      .animated nav, .animated .intro-title, .animated .bloom, .animated .intro-pick {
+      .animated nav, .animated .intro-title, .animated .bloom {
         opacity: var(--text-opacity, 1);
         visibility: var(--text-visibility, inherit);
       }
@@ -318,7 +284,7 @@
           rotate .65s var(--ease), filter .5s ease;
       }
       .collection-controls svg { transition: transform .3s ease; }
-      .variants label svg { transition: transform .32s ease, opacity .32s ease; }
+      .variants label span { transition: transform .32s ease, opacity .32s ease; }
     }
     @media (hover: hover) {
       .collection-controls button:hover svg { transform: translateX(4px); }
@@ -328,11 +294,14 @@
       font-size: clamp(14px, .95vw, 16px);
     }
     .story { width: min(23vw, 320px); }
-    .purchase { width: clamp(190px, 16vw, 248px); }
-    .purchase svg { display: block; fill: currentColor; fill-rule: evenodd; }
-    .spoken { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
-    #price svg { height: clamp(24px, 1.65vw, 32px); width: auto; }
-    .variants { display: flex; align-items: center; margin-left: -10px; }
+    .purchase { width: clamp(232px, 18vw, 290px); }
+    #price, .gallery-price, #diameter { white-space: nowrap; font-variant-numeric: tabular-nums; }
+    #price { font-size: clamp(21px, 1.55vw, 30px); }
+    .variants { display: flex; align-items: center; }
+    .size-label, .composition-hint { font-size: 13px; font-weight: 500; }
+    .size-label { margin-right: 5px; }
+    .composition-hint { justify-self: start; margin-top: 6px; }
+    .gallery-head .size-label { display: none; }
     .variants label { display: block; position: relative; cursor: pointer; }
     .variants input {
       position: absolute;
@@ -341,16 +310,21 @@
       opacity: 0;
       cursor: pointer;
     }
-    .variants label span { display: grid; place-items: center; width: clamp(36px, 4.5vw, 44px); height: 44px; }
-    .variants label svg { height: 19px; width: auto; opacity: .68; }
-    .variants input:checked + span svg { opacity: 1; transform: scale(1.2); }
+    .variants label span {
+      display: grid;
+      place-items: center;
+      width: clamp(36px, 3vw, 44px);
+      height: 44px;
+      font-size: 16px;
+      opacity: .68;
+    }
+    .variants input:checked + span { opacity: 1; transform: scale(1.2); }
     .variants input:focus-visible + span { outline: 1px solid; }
-    #diameter { margin-left: auto; }
-    #diameter svg { height: 16px; width: auto; }
-    .purchase .order-link { width: clamp(142px, 11vw, 190px); }
+    #diameter { margin-left: auto; font-size: 14px; }
+    .purchase .order-link { width: clamp(156px, 12vw, 210px); }
     .consult { color: var(--ink); justify-content: center; padding: clamp(36px, 5vw, 96px) 2vw; }
     #shipping { font-size: 14px; margin: 6px 0 18px; }
-    #order-total { font-size: 24px; line-height: 1.15; letter-spacing: -.025em; }
+    #order-total { font-size: 24px; line-height: 1.15; }
     #order-done { margin-top: 16px; }
     .cover-link {
       display: grid;
@@ -358,8 +332,8 @@
       width: clamp(210px, 19.3vw, 360px);
       min-height: 48px;
     }
-    .story .cover-link { width: 83%; }
-    .consult .cover-link { width: min(88vw, max(320px, 33.333vw)); }
+    .story .cover-link { width: 84%; text-align: left; }
+    .consult .cover-link { width: min(90vw, max(340px, 36vw)); }
     .cover-link svg {
       width: 100%;
       height: auto;
@@ -417,7 +391,7 @@
     }
     .close { font-size: 28px; min-width: 44px; }
     .bar { margin-bottom: 22px; }
-    .bar h2 { font-size: clamp(24px, 5vw, 32px); line-height: 1.1; font-weight: 500; letter-spacing: -.035em; }
+    .bar h2 { font-size: clamp(24px, 5vw, 32px); line-height: 1.1; font-weight: 500; }
     #order-title, #composition-title { font-weight: 400; }
     form, label { display: grid; min-width: 0; }
     form[hidden] { display: none; }
@@ -439,7 +413,7 @@
       object-fit: contain;
       margin-bottom: 12px;
     }
-    #result { margin-bottom: 6px; font-size: 22px; letter-spacing: -.03em; }
+    #result { margin-bottom: 6px; font-size: 22px; }
     #match-details, #match-delivery { font-size: 14px; }
     #match-total { margin: 12px 0 16px; font-size: 19px; }
     #suggestion .action { width: 100%; }
@@ -473,9 +447,10 @@
       .purchase { display: grid; grid-template-columns: auto 1fr; align-items: center; gap: 0 16px; }
       .variants { justify-self: end; margin: 0; }
       #diameter { margin-left: 8px; }
-      @media (max-width: 360px) {
+      @media (max-width: 430px) {
         .purchase { grid-template-columns: 1fr; gap: 0; }
-        .variants { justify-self: start; margin-left: -10px; }
+        .variants { justify-self: stretch; }
+        #diameter { margin-left: auto; }
       }
       .order-link { grid-column: 1 / -1; }
     }
@@ -491,7 +466,7 @@
       .gallery-item img { transition: filter .4s ease; }
       .cover h1 { opacity: var(--lettering, 1); }
       .cover .bouquet { opacity: var(--flowers, 1); }
-      .variants label svg { transition: opacity .25s ease; }
+      .variants label span { transition: opacity .25s ease; }
       main { transition: background-color .38s ease; }
       .cover, .shadows, .consult { transition: color .38s ease; }
     }
@@ -524,7 +499,7 @@
       align-items: center;
       padding: 12px 2vw;
     }
-    .gallery-head h2 { font: inherit; letter-spacing: -.025em; }
+    .gallery-head h2 { font: inherit; }
     .gallery-head .variants { margin: 0; }
     .gallery-head .close { justify-self: end; }
     #gallery svg { fill: currentColor; fill-rule: evenodd; }
@@ -541,7 +516,7 @@
     .gallery-item { display: grid; grid-template-columns: minmax(0, 1fr); justify-items: center; align-content: start; gap: 10px; }
     .gallery-item img { width: 100%; height: min(60svh, 37vw); object-fit: contain; margin-bottom: 12px; }
     .gallery-name { width: 93%; height: clamp(18px, 1.55vw, 32px); }
-    .gallery-price svg { display: block; height: clamp(16px, 1.15vw, 22px); width: auto; }
+    .gallery-price { font-size: clamp(15px, 1.12vw, 20px); }
     .gallery-grid:has(> :nth-child(4)) { align-content: start; }
     @media (min-width: 1100px) {
       .gallery-grid:has(> :nth-child(7)) { grid-template-columns: repeat(4, minmax(0, 1fr)); }
@@ -597,7 +572,7 @@
     .intro-bleed { animation: fade-in .65s ease-out; }
     .intro nav { --lift: -8px; animation: var(--reveal) .62s var(--ease) .06s backwards; }
     .intro-title { animation: var(--reveal) .76s var(--ease) .14s backwards; }
-    .bloom, .intro-pick { animation: var(--reveal) .65s var(--ease) .28s backwards; }
+    .bloom { animation: var(--reveal) .65s var(--ease) .28s backwards; }
     .glass :is(input, select) { transition: border-color .32s ease, box-shadow .32s ease; }
     .glass :is(input, select):focus {
       border-color: currentColor;
@@ -626,7 +601,8 @@
       animation: var(--reveal) .42s var(--ease);
     }
     #match:not([hidden]) img { animation: var(--reveal) .58s var(--ease); }
-    #price svg, #diameter svg, .gallery-price svg {
+    .value-in {
+      display: inline-block;
       --lift: 4px;
       animation: var(--reveal) .34s var(--ease);
     }
@@ -636,15 +612,15 @@
       @starting-style {
         .glass[open] { translate: 0 18px; }
       }
-      :is(.browse, .intro-pick) svg, .action svg { transition: translate .4s var(--ease); }
+      .browse svg, .action svg { transition: translate .4s var(--ease); }
       .close { transition: rotate .4s var(--ease), opacity .25s ease; }
       .action, .browse, #edit { transition: background-color .3s ease, scale .25s ease, opacity .25s ease; }
       :is(.action, .browse, #edit):active { scale: .98; }
       @media (hover: hover) {
-        :is(.browse, .intro-pick):hover svg { translate: 3px -3px; }
+        .browse:hover svg { translate: 3px -3px; }
         .action:hover svg { translate: 5px 0; }
         .close:hover { rotate: 12deg; }
-        .variants label:hover svg { opacity: 1; }
+        .variants label:hover span { opacity: 1; }
       }
     }
   </style>
@@ -665,27 +641,9 @@
       <svg class="intro-logo" role="img" aria-label="Форма" viewBox="0 0 1000 280">
         <use href="#wordmark" width="1000" height="280"/>
       </svg>
-      <button class="browse" aria-haspopup="dialog" aria-controls="gallery">Все букеты <sup class="intro-count">03</sup> <svg viewBox="0 0 20 20" aria-hidden="true"><path id="intro-diagonal" d="M3 17L17 3M4 3H17V16" fill="none" stroke="currentColor" stroke-width="1.25"/></svg></button>
+      <button class="browse" aria-haspopup="dialog" aria-controls="gallery">Все букеты <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 17L17 3M4 3H17V16" fill="none" stroke="currentColor" stroke-width="1.25"/></svg></button>
     </nav>
-    <p class="intro-title">
-      Студия авторской <span class="spoken">флористики</span>
-      <svg viewBox="0 0 1961 280" aria-hidden="true">
-        <use href="#logo-ef"/>
-        <path transform="translate(217)" d="M0 277V222Q33 222 36 126L41 3H178V277H123V59H58L55 135Q51 277 0 277Z"/>
-        <use href="#logo-О" x="195"/>
-        <use href="#logo-Р" x="200"/>
-        <path id="hero-i" transform="translate(798)" d="M0 3H18V206L127 3H181V277H163V65L49 277H0Z"/>
-        <path transform="translate(998)" d="M174 103H157Q152 64 88 64Q15 64 15 140T88 216Q152 216 157 177H174Q169 280 88 280Q0 280 0 140T88 0Q169 0 174 103Z"/>
-        <use href="#pick-te" x="1187"/>
-        <use href="#hero-i" x="582"/>
-        <path transform="translate(1580)" d="M0 3H18V111H65L148 3H172L82 121L181 277H115L48 168H18V277H0Z"/>
-        <use href="#hero-i" x="982"/>
-      </svg>
-    </p>
-    <button class="intro-pick" data-open="picker" aria-haspopup="dialog">
-      Подобрать букет
-      <svg viewBox="0 0 20 20" aria-hidden="true"><use href="#intro-diagonal"/></svg>
-    </button>
+    <p class="intro-title">Студия авторской флористики</p>
     <a class="bloom" href="#cherry" aria-label="Перейти к букету">
       <svg viewBox="0 0 24 48" aria-hidden="true">
         <use href="#next-arrow" transform="translate(24 0) rotate(90)"/>
@@ -742,7 +700,7 @@
         <svg viewBox="0 0 48 24" aria-hidden="true"><use href="#next-arrow"/></svg>
       </button>
     </div>
-    <!-- Общие знаки для подписей, размеров и цены. -->
+    <!-- Общие буквы для подписей и кнопок. -->
     <svg width="0" height="0" style="position:absolute" aria-hidden="true">
       <defs>
         <!-- Оптическая версия для мелких подписей: высота 28, тонкий штрих 3–3,5. -->
@@ -785,93 +743,80 @@
         </g>
         <path id="letter-Т" d="M0 5H20V10H12V33H8V10H0Z"/>
         <path id="letter-У" d="M0 5H5L11 19L16.5 5H20.5L11.5 27Q9 34 2 33V28Q6.5 28 8.5 24Z"/>
-        <path id="letter-S" d="M20 13H16.5Q16 9.5 10 9.5Q4 9.5 4 13Q4 15 11 16.3Q20 18 20 24.7Q20 33.3 10 33.3Q0 33.3 0 24H3.5Q4 28.5 10 28.5Q16.5 28.5 16.5 25Q16.5 22.8 9 21.3Q.5 19.7.5 13Q.5 4.7 10 4.7Q19.5 4.7 20 13Z"/>
-        <path id="letter-M" d="M0 33V5H5L12 24L19 5H24V33H20V13L13.5 33H10L3.5 13V33Z"/>
-        <path id="letter-L" d="M0 5H4V28H18V33H0Z"/>
-        <use id="letter-0" href="#letter-О"/>
-        <path id="letter-1" d="M1 10L8 5H12V33H8V11L1 15Z"/>
-        <path id="letter-2" d="M0 14Q0 5 10 5Q20 5 20 13Q20 18 13 22L5 28H20V33H0V28Q0 26 10 19Q16.5 15 16.5 13Q16.5 9.8 10 9.8Q4 9.8 3.5 14Z"/>
-        <use id="letter-3" href="#letter-З"/>
-        <path id="letter-4" d="M0 22L12 5H17V22H21V27H17V33H13V27H0ZM4 22H13V10Z"/>
-        <path id="letter-5" d="M1 5H19V10H4.5L4 16Q7 14 11 14Q20 14 20 23.5Q20 33.3 10 33.3Q1 33.3 0 25H3.5Q4 28.5 10 28.5Q16.5 28.5 16.5 23.5Q16.5 19 10 19Q5 19 3.5 21H0Z"/>
-        <path id="letter-6" d="M20 13H16.5Q16 9.5 10 9.5Q4 9.5 3.5 17Q6 14 11 14Q20 14 20 23.5Q20 33.3 10 33.3Q0 33.3 0 20Q0 4.7 10 4.7Q19 4.7 20 13ZM3.5 23.5Q3.5 28.5 10 28.5T16.5 23.5T10 18.5T3.5 23.5Z"/>
-        <path id="letter-7" d="M0 5H20V10L10 33H5L16 10H0Z"/>
-        <path id="letter-8" d="M10 4.7Q19.5 4.7 19.5 12.5Q19.5 17 16 18Q20 19 20 25Q20 33.3 10 33.3Q0 33.3 0 25Q0 19 4 18Q.5 17 .5 12.5Q.5 4.7 10 4.7ZM4 13Q4 16 10 16T16 13T10 9.5T4 13ZM3.5 24.5Q3.5 28.5 10 28.5T16.5 24.5T10 20.5T3.5 24.5Z"/>
-        <use id="letter-9" href="#letter-6" transform="rotate(180 10 19)"/>
-        <g id="letter-ruble"><use href="#letter-Р" x="3"/><path d="M0 20H9V24H0ZM0 26H18V29H0Z"/></g>
-        <g id="letter-diameter"><use href="#letter-О"/><path d="M0 32L18 3H21L3 32Z"/></g>
       </defs>
     </svg>
     <div class="caption">
       <div class="story">
       <button class="cover-link" data-open="composition" aria-haspopup="dialog"
               aria-label="Вишнёвый шёлк, состав букета">
-        <svg class="composition-name selected" viewBox="0 0 331 36" aria-hidden="true">
+        <svg class="composition-name selected" viewBox="0 0 353 36" aria-hidden="true">
           <use href="#letter-В" x="0"/>
-          <use href="#letter-И" x="23"/>
-          <use href="#letter-Ш" x="47"/>
-          <use href="#letter-Н" x="75"/>
-          <use href="#letter-Ё" x="99"/>
-          <use href="#letter-В" x="121"/>
-          <use href="#letter-Ы" x="144"/>
-          <use href="#letter-Й" x="171"/>
-          <use href="#letter-Ш" x="205"/>
-          <use href="#letter-Ё" x="233"/>
-          <use href="#letter-Л" x="253"/>
-          <use href="#letter-К" x="277"/>
-          <path transform="translate(309 9)" d="M0 10H20M10 0V20" fill="none" stroke="currentColor" stroke-width="2.7"/>
+          <use href="#letter-И" x="25"/>
+          <use href="#letter-Ш" x="51"/>
+          <use href="#letter-Н" x="81"/>
+          <use href="#letter-Ё" x="107"/>
+          <use href="#letter-В" x="131"/>
+          <use href="#letter-Ы" x="156"/>
+          <use href="#letter-Й" x="185"/>
+          <use href="#letter-Ш" x="221"/>
+          <use href="#letter-Ё" x="251"/>
+          <use href="#letter-Л" x="273"/>
+          <use href="#letter-К" x="299"/>
+          <path transform="translate(331 9)" d="M0 10H20M10 0V20" fill="none" stroke="currentColor" stroke-width="2.7"/>
         </svg>
-        <svg class="composition-name long" viewBox="0 0 407 36" aria-hidden="true">
+        <svg class="composition-name long" viewBox="0 0 437 36" aria-hidden="true">
           <use href="#letter-А" x="0"/>
-          <use href="#letter-Б" x="24"/>
-          <use href="#letter-Р" x="47"/>
-          <use href="#letter-И" x="70"/>
-          <use href="#letter-К" x="94"/>
-          <use href="#letter-О" x="116"/>
-          <use href="#letter-С" x="139"/>
-          <use href="#letter-О" x="162"/>
-          <use href="#letter-В" x="185"/>
-          <use href="#letter-Ы" x="208"/>
-          <use href="#letter-Й" x="235"/>
-          <use href="#letter-З" x="269"/>
-          <use href="#letter-А" x="290"/>
-          <use href="#letter-К" x="314"/>
-          <use href="#letter-А" x="336"/>
-          <use href="#letter-Т" x="354"/>
-          <path transform="translate(385 9)" d="M0 10H20M10 0V20" fill="none" stroke="currentColor" stroke-width="2.7"/>
+          <use href="#letter-Б" x="26"/>
+          <use href="#letter-Р" x="51"/>
+          <use href="#letter-И" x="76"/>
+          <use href="#letter-К" x="102"/>
+          <use href="#letter-О" x="126"/>
+          <use href="#letter-С" x="151"/>
+          <use href="#letter-О" x="176"/>
+          <use href="#letter-В" x="201"/>
+          <use href="#letter-Ы" x="226"/>
+          <use href="#letter-Й" x="255"/>
+          <use href="#letter-З" x="291"/>
+          <use href="#letter-А" x="314"/>
+          <use href="#letter-К" x="340"/>
+          <use href="#letter-А" x="364"/>
+          <use href="#letter-Т" x="384"/>
+          <path transform="translate(415 9)" d="M0 10H20M10 0V20" fill="none" stroke="currentColor" stroke-width="2.7"/>
         </svg>
-        <svg class="composition-name short" viewBox="0 0 228 36" aria-hidden="true">
+        <svg class="composition-name short" viewBox="0 0 242 36" aria-hidden="true">
           <use href="#letter-Т" x="0"/>
-          <use href="#letter-И" x="23"/>
-          <use href="#letter-Х" x="46"/>
-          <use href="#letter-И" x="71"/>
-          <use href="#letter-Й" x="95"/>
-          <use href="#letter-С" x="129"/>
-          <use href="#letter-А" x="151"/>
-          <use href="#letter-Д" x="175"/>
-          <path transform="translate(206 9)" d="M0 10H20M10 0V20" fill="none" stroke="currentColor" stroke-width="2.7"/>
+          <use href="#letter-И" x="25"/>
+          <use href="#letter-Х" x="50"/>
+          <use href="#letter-И" x="77"/>
+          <use href="#letter-Й" x="103"/>
+          <use href="#letter-С" x="139"/>
+          <use href="#letter-А" x="163"/>
+          <use href="#letter-Д" x="189"/>
+          <path transform="translate(220 9)" d="M0 10H20M10 0V20" fill="none" stroke="currentColor" stroke-width="2.7"/>
         </svg>
+        <span class="composition-hint">Состав букета</span>
       </button>
       </div>
       <div class="purchase">
         <p id="price" aria-live="polite"></p>
         <div class="variants" role="radiogroup" aria-label="Размер букета">
-          <label><input type="radio" name="size" value="S" aria-label="S"><span><svg viewBox="0 0 20 36" aria-hidden="true"><use href="#letter-S"/></svg></span></label>
-          <label><input type="radio" name="size" value="M" aria-label="M" checked><span><svg viewBox="0 0 24 36" aria-hidden="true"><use href="#letter-M"/></svg></span></label>
-          <label><input type="radio" name="size" value="L" aria-label="L"><span><svg viewBox="0 0 18 36" aria-hidden="true"><use href="#letter-L"/></svg></span></label>
+          <span class="size-label" aria-hidden="true">Размер</span>
+          <label><input type="radio" name="size" value="S"><span>S</span></label>
+          <label><input type="radio" name="size" value="M" checked><span>M</span></label>
+          <label><input type="radio" name="size" value="L"><span>L</span></label>
           <span id="diameter" aria-live="polite"></span>
         </div>
         <button class="cover-link order-link" data-open="order" aria-haspopup="dialog" aria-label="Заказать">
-          <svg viewBox="0 0 211 36" aria-hidden="true">
+          <svg viewBox="0 0 225 36" aria-hidden="true">
             <use href="#letter-З" x="0"/>
-            <use href="#letter-А" x="22"/>
-            <use href="#letter-К" x="46"/>
-            <use href="#letter-А" x="68"/>
-            <use href="#letter-З" x="91"/>
-            <use href="#letter-А" x="113"/>
-            <use href="#letter-Т" x="134"/>
-            <use href="#letter-Ь" x="157"/>
-            <path transform="translate(190 9)" d="M1 19L18 2M2 2H18V18" fill="none" stroke="currentColor" stroke-width="1.9"/>
+            <use href="#letter-А" x="24"/>
+            <use href="#letter-К" x="50"/>
+            <use href="#letter-А" x="74"/>
+            <use href="#letter-З" x="99"/>
+            <use href="#letter-А" x="123"/>
+            <use href="#letter-Т" x="146"/>
+            <use href="#letter-Ь" x="171"/>
+            <path transform="translate(204 9)" d="M1 19L18 2M2 2H18V18" fill="none" stroke="currentColor" stroke-width="1.9"/>
           </svg>
         </button>
       </div>
@@ -879,7 +824,7 @@
   </section>
   <section class="consult" aria-label="Индивидуальный подбор">
       <button class="cover-link" data-open="picker" aria-haspopup="dialog" aria-label="Подобрать букет">
-        <svg viewBox="0 0 2980 312" aria-hidden="true">
+        <svg viewBox="0 0 3162 312" aria-hidden="true">
           <defs>
             <path id="pick-soft" d="M0 3H18V94H82C145 94 170 128 170 185S145 277 82 277H0Z
               M18 149V221H100Q156 221 156 185T100 149Z"/>
@@ -890,21 +835,21 @@
             <path id="pick-te" d="M0 3H176V59H117V277H59V59H0Z"/>
           </defs>
           <path d="M0 277V3H174V277H117V59H18V277Z"/>
-          <use href="#logo-О" x="-25"/>
-          <path transform="translate(383)" d="M0 221H16Q31 193 35 108L40 3H184V221H208V309H190V277H18V309H0Z
+          <use href="#logo-О" x="-11"/>
+          <path transform="translate(411)" d="M0 221H16Q31 193 35 108L40 3H184V221H208V309H190V277H18V309H0Z
             M35 221H127V59H55L52 123Q49 191 35 221Z"/>
-          <use href="#logo-О" x="387"/>
-          <use href="#pick-be" x="800"/>
-          <use href="#logo-Р" x="582"/>
-          <use href="#logo-А" x="326"/>
-          <use href="#pick-te" x="1296"/>
-          <use href="#pick-soft" x="1491"/>
-          <use href="#pick-be" x="1772"/>
-          <path transform="translate(1950)" d="M0 3H60L115 137L170 3H190L99 231Q81 277 42 277H16V221H54Q83 221 94 196Z"/>
-          <path transform="translate(2154)" d="M0 3H18V111H65L148 3H172L82 121L181 277H115L48 168H18V277H0Z"/>
-          <path transform="translate(2354)" d="M0 3H152V59H18V111H137V165H18V221H152V277H0Z"/>
-          <use href="#pick-te" x="2520"/>
-          <path d="M2794 224L2962 56M2801 56H2962V217" fill="none" stroke="currentColor" stroke-width="16"/>
+          <use href="#logo-О" x="429"/>
+          <use href="#pick-be" x="856"/>
+          <use href="#logo-Р" x="652"/>
+          <use href="#logo-А" x="410"/>
+          <use href="#pick-te" x="1394"/>
+          <use href="#pick-soft" x="1603"/>
+          <use href="#pick-be" x="1898"/>
+          <path transform="translate(2090)" d="M0 3H60L115 137L170 3H190L99 231Q81 277 42 277H16V221H54Q83 221 94 196Z"/>
+          <path transform="translate(2308)" d="M0 3H18V111H65L148 3H172L82 121L181 277H115L48 168H18V277H0Z"/>
+          <path transform="translate(2522)" d="M0 3H152V59H18V111H137V165H18V221H152V277H0Z"/>
+          <use href="#pick-te" x="2702"/>
+          <path d="M2976 224L3144 56M2983 56H3144V217" fill="none" stroke="currentColor" stroke-width="16"/>
         </svg>
       </button>
   </section>
@@ -1098,34 +1043,15 @@
       { key: 'apricot', title: 'Абрикосовый закат', prices: { S: 2700, M: 4500, L: 7200 } },
       { key: 'garden', title: 'Тихий сад', prices: { S: 2500, M: 4200, L: 6800 } }
     ];
-    intro.querySelector('.intro-count').textContent = String(products.length).padStart(2, '0');
     const diameters = { S: 25, M: 35, L: 45 };
     const scales = { S: .74, M: .88, L: 1 };
 
-    // Текст остаётся доступным для экранных дикторов.
-    function drawValue(container, text) {
+    function showValue(container, text) {
       if (container.textContent === text) return;
-      const ns = 'http://www.w3.org/2000/svg';
-      const svg = document.createElementNS(ns, 'svg');
-      svg.setAttribute('aria-hidden', 'true');
-      const symbols = { '₽': 'ruble', 'Ø': 'diameter', 'с': 'С', 'м': 'M' };
-      let x = 0;
-      for (const char of text) {
-        if (!char.trim()) {
-          x += 10;
-          continue;
-        }
-        const glyph = document.createElementNS(ns, 'use');
-        glyph.setAttribute('href', '#letter-' + (symbols[char] || char));
-        glyph.setAttribute('x', x);
-        svg.append(glyph);
-        x += char === 'м' || char === '₽' ? 27 : 23;
-      }
-      svg.setAttribute('viewBox', '0 0 ' + x + ' 36');
-      const spoken = document.createElement('span');
-      spoken.className = 'spoken';
-      spoken.textContent = text;
-      container.replaceChildren(spoken, svg);
+      const value = document.createElement('span');
+      value.className = 'value-in';
+      value.textContent = text;
+      container.replaceChildren(value);
     }
     const shippingFee = 450;
     const money = value => value.toLocaleString('ru-RU') + ' ₽';
@@ -1170,7 +1096,7 @@
       galleryItems.forEach(({ item, price, product }, index) => {
         const amount = money(product.prices[size]);
         if (price.dataset.amount !== amount) {
-          drawValue(price, amount);
+          showValue(price, amount);
           price.dataset.amount = amount;
         }
         item.setAttribute('aria-label', [product.title, size, amount].join(', '));
@@ -1234,8 +1160,8 @@
       const diameter = 'Ø ' + diameters[size] + ' см';
       syncGallery(size);
       cover.style.setProperty('--size-scale', scales[size]);
-      drawValue(cover.querySelector('#price'), money(price));
-      drawValue(cover.querySelector('#diameter'), diameter);
+      showValue(cover.querySelector('#price'), money(price));
+      showValue(cover.querySelector('#diameter'), diameter);
       order.querySelector('#shipping').textContent = 'Доставка по городу за 2–3 часа · ' + money(shippingFee);
       order.querySelector('#order-title').textContent = product.title;
       order.querySelector('#order-summary').textContent =
