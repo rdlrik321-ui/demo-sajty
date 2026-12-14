@@ -124,10 +124,43 @@
       width: 92%;
       text-align: center;
       text-transform: uppercase;
-      font-size: clamp(17px, 1.8vw, 36px);
-      letter-spacing: -.025em;
-      line-height: 1.1;
-      text-wrap: balance;
+      font-size: clamp(12px, 1vw, 18px);
+      letter-spacing: .12em;
+      line-height: 1.2;
+    }
+    .intro-title svg {
+      display: block;
+      width: min(52vw, 104svh);
+      margin: clamp(10px, 1.2vw, 22px) auto 0;
+      fill: currentColor;
+      fill-rule: evenodd;
+      filter: drop-shadow(0 1px 5px #43090940);
+    }
+    .intro-count {
+      font-size: .73em;
+      font-variant-numeric: tabular-nums;
+      transform: translateY(-.4em);
+      margin-left: -.45em;
+    }
+    .intro-pick {
+      position: absolute;
+      bottom: calc(max(18px, 3svh) + 8px);
+      left: clamp(16px, 2vw, 36px);
+      display: inline-flex;
+      align-items: center;
+      gap: .55em;
+      font-size: clamp(14px, 1vw, 18px);
+      text-shadow: inherit;
+    }
+    .intro-pick svg { width: 1.15em; height: 1.15em; }
+    @media (max-width: 760px) {
+      .intro-title svg { width: min(86vw, 112svh); }
+    }
+    @media (max-width: 390px) {
+      .intro-pick { font-size: 13px; gap: .3em; }
+    }
+    @media (max-width: 340px) {
+      .intro-pick svg { display: none; }
     }
     .bloom {
       position: absolute;
@@ -142,7 +175,7 @@
       .animated .intro-photo {
         transform: scale(var(--zoom, 1));
       }
-      .animated nav, .animated .intro-title, .animated .bloom {
+      .animated nav, .animated .intro-title, .animated .bloom, .animated .intro-pick {
         opacity: var(--text-opacity, 1);
         visibility: var(--text-visibility, inherit);
       }
@@ -558,7 +591,7 @@
     .intro-bleed { animation: fade-in .65s ease-out; }
     .intro nav { --lift: -8px; animation: var(--reveal) .62s var(--ease) .06s backwards; }
     .intro-title { animation: var(--reveal) .76s var(--ease) .14s backwards; }
-    .bloom { animation: var(--reveal) .65s var(--ease) .28s backwards; }
+    .bloom, .intro-pick { animation: var(--reveal) .65s var(--ease) .28s backwards; }
     .glass :is(input, select) { transition: border-color .32s ease, box-shadow .32s ease; }
     .glass :is(input, select):focus {
       border-color: currentColor;
@@ -597,12 +630,12 @@
       @starting-style {
         .glass[open] { translate: 0 18px; }
       }
-      .browse svg, .action svg { transition: translate .4s var(--ease); }
+      :is(.browse, .intro-pick) svg, .action svg { transition: translate .4s var(--ease); }
       .close { transition: rotate .4s var(--ease), opacity .25s ease; }
       .action, .browse, #edit { transition: background-color .3s ease, scale .25s ease, opacity .25s ease; }
       :is(.action, .browse, #edit):active { scale: .98; }
       @media (hover: hover) {
-        .browse:hover svg { translate: 3px -3px; }
+        :is(.browse, .intro-pick):hover svg { translate: 3px -3px; }
         .action:hover svg { translate: 5px 0; }
         .close:hover { rotate: 12deg; }
         .variants label:hover svg { opacity: 1; }
@@ -626,9 +659,27 @@
       <svg class="intro-logo" role="img" aria-label="Форма" viewBox="0 0 1000 280">
         <use href="#wordmark" width="1000" height="280"/>
       </svg>
-      <button class="browse" aria-haspopup="dialog" aria-controls="gallery">Все букеты <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 17L17 3M4 3H17V16" fill="none" stroke="currentColor" stroke-width="1.25"/></svg></button>
+      <button class="browse" aria-haspopup="dialog" aria-controls="gallery">Все букеты <sup class="intro-count">03</sup> <svg viewBox="0 0 20 20" aria-hidden="true"><path id="intro-diagonal" d="M3 17L17 3M4 3H17V16" fill="none" stroke="currentColor" stroke-width="1.25"/></svg></button>
     </nav>
-    <p class="intro-title">Студия авторской флористики</p>
+    <p class="intro-title">
+      Студия авторской <span class="spoken">флористики</span>
+      <svg viewBox="0 0 1961 280" aria-hidden="true">
+        <use href="#logo-ef"/>
+        <path transform="translate(217)" d="M0 277V222Q33 222 36 126L41 3H178V277H123V59H58L55 135Q51 277 0 277Z"/>
+        <use href="#logo-О" x="195"/>
+        <use href="#logo-Р" x="200"/>
+        <path id="hero-i" transform="translate(798)" d="M0 3H18V206L127 3H181V277H163V65L49 277H0Z"/>
+        <path transform="translate(998)" d="M174 103H157Q152 64 88 64Q15 64 15 140T88 216Q152 216 157 177H174Q169 280 88 280Q0 280 0 140T88 0Q169 0 174 103Z"/>
+        <use href="#pick-te" x="1187"/>
+        <use href="#hero-i" x="582"/>
+        <path transform="translate(1580)" d="M0 3H18V111H65L148 3H172L82 121L181 277H115L48 168H18V277H0Z"/>
+        <use href="#hero-i" x="982"/>
+      </svg>
+    </p>
+    <button class="intro-pick" data-open="picker" aria-haspopup="dialog">
+      Подобрать букет
+      <svg viewBox="0 0 20 20" aria-hidden="true"><use href="#intro-diagonal"/></svg>
+    </button>
     <a class="bloom" href="#cherry" aria-label="Перейти к букету">
       <svg viewBox="0 0 24 48" aria-hidden="true">
         <use href="#next-arrow" transform="translate(24 0) rotate(90)"/>
@@ -653,10 +704,12 @@
     <h1 aria-label="Форма">
       <svg id="wordmark" viewBox="0 0 1000 280" preserveAspectRatio="none" fill="currentColor" fill-rule="evenodd" aria-hidden="true">
         <!-- Ф: парные лепестки сходятся на стебле. -->
-        <path d="M96 0H110V280H96Z"/>
-        <path id="petal" d="M103 220C35 220 0 175 0 104C0 70 7 39 15 18C74 25 103 67 103 122Z
-                            M96 191V124C96 81 72 56 41 48C39 117 54 163 96 191Z"/>
-        <use href="#petal" transform="translate(206 0) scale(-1 1)"/>
+        <g id="logo-ef">
+          <path d="M96 0H110V280H96Z"/>
+          <path id="petal" d="M103 220C35 220 0 175 0 104C0 70 7 39 15 18C74 25 103 67 103 122Z
+                              M96 191V124C96 81 72 56 41 48C39 117 54 163 96 191Z"/>
+          <use href="#petal" transform="translate(206 0) scale(-1 1)"/>
+        </g>
         <!-- О -->
         <path id="logo-О" d="M306 0C369 0 394 47 394 140S369 280 306 280S218 233 218 140S243 0 306 0Z
                  M306 64C254 64 232 92 232 140S254 216 306 216S380 188 380 140S358 64 306 64Z"/>
@@ -1005,6 +1058,7 @@
       { key: 'apricot', title: 'Абрикосовый закат', prices: { S: 2700, M: 4500, L: 7200 } },
       { key: 'garden', title: 'Тихий сад', prices: { S: 2500, M: 4200, L: 6800 } }
     ];
+    intro.querySelector('.intro-count').textContent = String(products.length).padStart(2, '0');
     const diameters = { S: 25, M: 35, L: 45 };
     const scales = { S: .74, M: .88, L: 1 };
 
