@@ -322,7 +322,22 @@
     .variants input:focus-visible + span { outline: 1px solid; }
     #diameter { margin-left: auto; font-size: 14px; }
     .purchase .order-link { width: clamp(156px, 12vw, 210px); }
-    .consult { color: var(--ink); justify-content: center; padding: clamp(36px, 5vw, 96px) 2vw; }
+    .consult {
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      color: var(--ink);
+      padding: clamp(36px, 5vw, 96px) 2vw;
+    }
+    .consult-info { font-size: clamp(15px, 1.15vw, 20px); justify-self: start; }
+    .consult-info:last-child { justify-self: end; }
+    @media (max-width: 700px) {
+      .consult { grid-template-columns: 1fr 1fr; gap: 20px 0; padding-inline: 5vw; }
+      .consult .cover-link { grid-area: 1 / 1 / 2 / -1; justify-self: center; }
+    }
+    .info-list { margin: 0; display: grid; gap: 18px; }
+    .info-list dt { font-size: 13px; margin-bottom: 3px; }
+    .info-list dd { margin: 0; text-wrap: pretty; }
+    .info-list + .note { line-height: 1.45; }
     #shipping { font-size: 14px; margin: 6px 0 18px; }
     #order-total { font-size: 24px; line-height: 1.15; }
     #order-done { margin-top: 16px; }
@@ -339,8 +354,8 @@
       height: auto;
       fill: currentColor;
       fill-rule: evenodd;
-      transform-origin: center bottom;
-      transition: transform .55s cubic-bezier(.37, 0, .35, 1), opacity .3s ease;
+      overflow: visible;
+      transition: opacity .3s ease;
     }
     .action {
       display: flex;
@@ -458,7 +473,9 @@
       .action:hover { background: #802537; }
       .close:hover { opacity: .6; }
     }
-    .cover-link:hover svg, .cover-link:focus-visible svg { transform: scaleY(1.2); }
+    .wave-letter { transform-box: fill-box; transform-origin: center bottom; }
+    .consult-info .wave-letter { display: inline-block; }
+    .gallery-name { overflow: visible; }
     button:active { opacity: .75; }
     @media (prefers-reduced-motion: reduce) {
       .collection-controls button:hover svg { transform: none; }
@@ -549,7 +566,13 @@
       animation: var(--reveal) .85s cubic-bezier(.22, .55, .28, 1) backwards;
     }
     .purchase.scroll-in { animation-delay: .09s; }
-    .consult .scroll-in { --lift: 32px; animation-duration: .95s; }
+    .consult .scroll-in { --lift: 32px; animation-duration: .9s; }
+    .consult-info.scroll-in { animation-delay: .1s; }
+    .consult-info:last-child.scroll-in { animation-delay: .2s; }
+    .canvas > .shadows { opacity: var(--shadow-opacity, .14); }
+    @media (prefers-reduced-motion: no-preference) {
+      .canvas > .shadows { translate: 0 var(--shadow-shift, 0px); }
+    }
     .cover.from-gallery .bouquet img { transition: none; }
     ::view-transition-group(chosen-flower) {
       animation-duration: .62s;
@@ -822,9 +845,10 @@
       </div>
     </div>
   </section>
-  <section class="consult" aria-label="Индивидуальный подбор">
+  <section class="consult" aria-label="Подбор букета и информация о студии">
+      <button class="consult-info" data-open="delivery-info" aria-haspopup="dialog">Доставка</button>
       <button class="cover-link" data-open="picker" aria-haspopup="dialog" aria-label="Подобрать букет">
-        <svg viewBox="0 0 3162 312" aria-hidden="true">
+        <svg viewBox="0 0 2878 312" aria-hidden="true">
           <defs>
             <path id="pick-soft" d="M0 3H18V94H82C145 94 170 128 170 185S145 277 82 277H0Z
               M18 149V221H100Q156 221 156 185T100 149Z"/>
@@ -849,9 +873,9 @@
           <path transform="translate(2308)" d="M0 3H18V111H65L148 3H172L82 121L181 277H115L48 168H18V277H0Z"/>
           <path transform="translate(2522)" d="M0 3H152V59H18V111H137V165H18V221H152V277H0Z"/>
           <use href="#pick-te" x="2702"/>
-          <path d="M2976 224L3144 56M2983 56H3144V217" fill="none" stroke="currentColor" stroke-width="16"/>
         </svg>
       </button>
+      <button class="consult-info" data-open="contacts" aria-haspopup="dialog">Контакты</button>
   </section>
   </div>
   <dialog id="gallery" aria-labelledby="gallery-title">
@@ -866,6 +890,34 @@
     <div class="gallery-grid"></div>
   </dialog>
   </main>
+
+  <dialog class="glass" id="delivery-info" aria-labelledby="delivery-title">
+    <div class="bar">
+      <h2 id="delivery-title">Доставка</h2>
+      <button class="close" aria-label="Закрыть">×</button>
+    </div>
+    <dl class="info-list">
+      <div><dt>По Томску</dt><dd id="delivery-terms"></dd></div>
+      <div><dt>За город</dt><dd>Время и стоимость согласуем до оплаты.</dd></div>
+      <div><dt>Самовывоз</dt><dd>Бесплатно из студии, ежедневно с 10:00 до 20:00.</dd></div>
+      <div><dt>На определённую дату</dt><dd>Выберите день при оформлении. Для доставки к точному времени закажите букет накануне.</dd></div>
+    </dl>
+    <p class="note">Демо. Условия и цены приведены для примера.</p>
+  </dialog>
+
+  <dialog class="glass" id="contacts" aria-labelledby="contacts-title">
+    <div class="bar">
+      <h2 id="contacts-title">Контакты</h2>
+      <button class="close" aria-label="Закрыть">×</button>
+    </div>
+    <dl class="info-list">
+      <div><dt>Студия и самовывоз</dt><dd>Томск, галерея «Форма», павильон 03</dd></div>
+      <div><dt>Часы работы</dt><dd>Ежедневно с 10:00 до 20:00</dd></div>
+      <div><dt>Телефон, Telegram и WhatsApp</dt><dd>+7 (000) 000-00-00</dd></div>
+      <div><dt>Почта</dt><dd>hello@forma.example</dd></div>
+    </dl>
+    <p class="note">Демо. Адрес и контакты вымышлены. Связь со студией недоступна.</p>
+  </dialog>
 
   <dialog class="glass" id="order" aria-labelledby="order-title">
     <div class="bar">
@@ -990,6 +1042,46 @@
       descent = requestAnimationFrame(step);
     });
 
+    // Одна волна на вход курсора. Индивидуальный scale сохраняет смещения букв в SVG.
+    function enableWave(button) {
+      if (button.classList.contains('consult-info')) {
+        const label = button.textContent;
+        button.setAttribute('aria-label', label);
+        button.replaceChildren(...Array.from(label, char => {
+          const span = document.createElement('span');
+          span.textContent = char;
+          span.className = 'wave-letter';
+          span.setAttribute('aria-hidden', 'true');
+          return span;
+        }));
+      }
+      let running = [];
+      function playWave() {
+        const svg = button.querySelector('svg.selected, svg:not(.composition-name)');
+        const letters = svg
+          ? svg.querySelectorAll(':scope > use, :scope > path:not([fill="none"])')
+          : button.querySelectorAll('.wave-letter');
+        running.forEach(animation => animation.cancel());
+        const frames = motion.matches
+          ? [{ scale: '1 1' }, { scale: '1 1.22' }, { scale: '1 1' }]
+          : [{ opacity: 1 }, { opacity: .63 }, { opacity: 1 }];
+        running = Array.from(letters, (letter, i) => {
+          letter.classList.add('wave-letter');
+          return letter.animate(frames, {
+            duration: 380, delay: 320 * i / Math.max(1, letters.length - 1), easing: 'ease-in-out'
+          });
+        });
+      }
+      button.addEventListener('pointerenter', event => {
+        if (event.pointerType !== 'touch') playWave();
+      });
+      button.addEventListener('focus', () => {
+        if (button.matches(':focus-visible')) playWave();
+      });
+    }
+    document.querySelectorAll('.cover-link, .consult-info').forEach(enableWave);
+
+    const canvas = cover.closest('.canvas');
     // Для длинных экранов и мобильной вёрстки каждый элемент появляется у края окна.
     if ('IntersectionObserver' in window) {
       const entrances = new IntersectionObserver(entries => {
@@ -998,13 +1090,17 @@
           else if (entry.boundingClientRect.top >= window.innerHeight) entry.target.classList.remove('scroll-in');
         }
       });
-      document.querySelectorAll('.cover .browse, .collection-controls button, .story, .purchase, .consult .cover-link')
+      document.querySelectorAll('.cover .browse, .collection-controls button, .story, .purchase, .consult button')
         .forEach(element => entrances.observe(element));
     }
 
     function updateIntro() {
       const height = intro.offsetHeight;
-      const progress = Math.max(0, Math.min(1, 1 - cover.getBoundingClientRect().top / height));
+      const scrolled = height - cover.getBoundingClientRect().top;
+      const progress = Math.max(0, Math.min(1, scrolled / height));
+      const through = smoothStep(0, 1, scrolled / canvas.offsetHeight);
+      canvas.style.setProperty('--shadow-opacity', .04 + .1 * through);
+      if (motion.matches) canvas.style.setProperty('--shadow-shift', (1 - through) * 56 + 'px');
       cover.style.setProperty('--lettering', smoothStep(.08, .53, progress));
       cover.style.setProperty('--flowers', smoothStep(.31, .94, progress));
       intro.style.setProperty('--petal-opacity', 1 - .92 * smoothStep(.12, 1, progress));
@@ -1054,7 +1150,9 @@
       container.replaceChildren(value);
     }
     const shippingFee = 450;
+    const deliveryTime = '2–3 часа';
     const money = value => value.toLocaleString('ru-RU') + ' ₽';
+    document.querySelector('#delivery-terms').textContent = deliveryTime + ' · ' + money(shippingFee);
     const variants = cover.querySelector('.variants');
     const order = document.querySelector('#order');
     const orderForm = order.querySelector('form');
@@ -1087,6 +1185,7 @@
       price.className = 'gallery-price';
       item.append(image, title, price);
       grid.append(item);
+      enableWave(item);
       item.addEventListener('click', () => openBouquet(index));
       return { item, price, product };
     });
@@ -1162,7 +1261,7 @@
       cover.style.setProperty('--size-scale', scales[size]);
       showValue(cover.querySelector('#price'), money(price));
       showValue(cover.querySelector('#diameter'), diameter);
-      order.querySelector('#shipping').textContent = 'Доставка по городу за 2–3 часа · ' + money(shippingFee);
+      order.querySelector('#shipping').textContent = 'Доставка по городу за ' + deliveryTime + ' · ' + money(shippingFee);
       order.querySelector('#order-title').textContent = product.title;
       order.querySelector('#order-summary').textContent =
         size + ' · ' + diameter + ' · ' + money(price);
