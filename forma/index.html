@@ -54,7 +54,6 @@
       overflow: hidden;
       pointer-events: none;
       background: #881916;
-      opacity: var(--petal-opacity, 1);
       --edge: linear-gradient(to top,
         transparent,
         rgb(0 0 0 / 3%) calc(var(--fade) * .1),
@@ -224,7 +223,6 @@
       --flower-top: calc(64px + var(--title-height) * .68);
       --flower-height: min(102.5vw, 500px, max(240px, 100svh - var(--flower-top) - 224px));
       min-height: var(--cover-height);
-      min-height: max(var(--cover-height), 100dvh);
       padding: 4px 4vw 24px;
       overflow: hidden;
     }
@@ -490,6 +488,21 @@
       }
       .order-link { grid-column: 1 / -1; }
     }
+    /* На телефоне оставляем статичную растушёвку и меняем только прозрачность и масштаб. */
+    @media (max-width: 799px), (pointer: coarse) {
+      html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+      .petal-blur { display: none; }
+      .intro-bleed {
+        background:
+          radial-gradient(ellipse 75% 30% at 92% 69%, #a93029, transparent),
+          radial-gradient(ellipse 80% 34% at 5% 63%, #480507, transparent),
+          #761418;
+      }
+      .petal-sharp { --focus-width: clamp(110px, 22svh, 210px); }
+      .glass input[type="date"] { max-width: 100%; text-align: left; }
+      .glass input::-webkit-date-and-time-value { text-align: left; }
+      .consult { padding-bottom: max(48px, env(safe-area-inset-bottom)); }
+    }
     @media (hover: hover) {
       .action:hover { background: #802537; }
       .close:hover { opacity: .6; }
@@ -545,8 +558,8 @@
       overflow-y: auto;
       grid-template-columns: repeat(3, minmax(0, 1fr));
       align-content: safe center;
-      gap: 6vh 2vw;
-      padding: 3vh 2vw 7vh;
+      gap: 6svh 2vw;
+      padding: 3svh 2vw 7svh;
     }
     .gallery-item { display: grid; grid-template-columns: minmax(0, 1fr); justify-items: center; align-content: start; gap: 10px; }
     .gallery-item img { width: 100%; height: min(60svh, 37vw); object-fit: contain; margin-bottom: 12px; }
@@ -1007,6 +1020,7 @@
     const intro = document.querySelector('.intro');
     const cover = document.querySelector('#cherry');
     const motion = matchMedia('(prefers-reduced-motion: no-preference)');
+    const mobile = matchMedia('(max-width: 799px), (pointer: coarse)');
 
     function smoothStep(start, end, progress) {
       const t = Math.max(0, Math.min(1, (progress - start) / (end - start)));
@@ -1112,34 +1126,78 @@
         .forEach(element => entrances.observe(element));
     }
 
+    const bleed = intro.querySelector('.intro-bleed');
+    const photoLayer = intro.querySelector('.intro-photo');
+    const sharp = intro.querySelector('.petal-sharp');
+    const shadows = canvas.querySelector('.shadows');
+    const heading = cover.querySelector('h1');
+    let introHeight, canvasHeight, previousProgress, pendingFrame = 0;
+    let atCoverStart = false, viewportHeight;
+
     function updateIntro() {
-      const height = intro.offsetHeight;
-      const scrolled = height - cover.getBoundingClientRect().top;
-      const progress = Math.max(0, Math.min(1, scrolled / height));
-      const through = smoothStep(0, 1, scrolled / canvas.offsetHeight);
-      canvas.style.setProperty('--shadow-opacity', .04 + .1 * through);
-      if (motion.matches) canvas.style.setProperty('--shadow-shift', (1 - through) * 56 + 'px');
-      cover.style.setProperty('--lettering', smoothStep(.08, .53, progress));
-      cover.style.setProperty('--flowers', smoothStep(.31, .94, progress));
-      intro.style.setProperty('--petal-opacity', 1 - .92 * smoothStep(.12, 1, progress));
+      const scrolled = Math.max(0, window.scrollY);
+      if (window.innerHeight === viewportHeight) {
+        atCoverStart = Math.abs(scrolled - introHeight) <= 1;
+      }
+      const progress = Math.min(1, scrolled / introHeight);
+      if (!mobile.matches) {
+        const through = smoothStep(0, 1, scrolled / canvasHeight);
+        shadows.style.setProperty('--shadow-opacity', .04 + .1 * through);
+        if (motion.matches) shadows.style.setProperty('--shadow-shift', (1 - through) * 56 + 'px');
+      }
+      if (progress === previousProgress) return;
+      previousProgress = progress;
+      heading.style.setProperty('--lettering', smoothStep(.08, .53, progress));
+      bouquet.style.setProperty('--flowers', smoothStep(.31, .94, progress));
+      bleed.style.opacity = 1 - .92 * smoothStep(.12, 1, progress);
       if (!motion.matches) return;
       const textOpacity = 1 - smoothStep(.12, .48, progress);
       intro.style.setProperty('--text-opacity', textOpacity);
       intro.style.setProperty('--text-visibility', textOpacity ? 'visible' : 'hidden');
-      intro.style.setProperty('--focus-shift', smoothStep(.02, .72, progress) * 100 + '%');
-      intro.style.setProperty('--zoom', 1 + .18 * (1 - progress));
+      if (!mobile.matches) sharp.style.setProperty('--focus-shift', smoothStep(.02, .72, progress) * 100 + '%');
+      photoLayer.style.setProperty('--zoom', 1 + .18 * (1 - progress));
       intro.style.pointerEvents = textOpacity ? 'auto' : 'none';
     }
 
-    function configureIntro() {
-      intro.classList.toggle('animated', motion.matches);
-      if (!motion.matches) intro.removeAttribute('style');
+    function queueIntro() {
+      if (pendingFrame) return;
+      pendingFrame = requestAnimationFrame(() => {
+        pendingFrame = 0;
+        updateIntro();
+      });
+    }
+
+    function measureIntro() {
+      viewportHeight = window.innerHeight;
+      const height = intro.offsetHeight || 1;
+      if (mobile.matches && atCoverStart && height !== introHeight && !descent &&
+          !document.querySelector('dialog[open]')) {
+        window.scrollTo({ top: height, behavior: 'instant' });
+      }
+      introHeight = height;
+      canvasHeight = canvas.offsetHeight || 1;
       updateIntro();
     }
 
+    function configureIntro() {
+      previousProgress = undefined;
+      intro.classList.toggle('animated', motion.matches);
+      if (!motion.matches) intro.removeAttribute('style');
+      sharp.style.removeProperty('--focus-shift');
+      shadows.style.removeProperty('--shadow-opacity');
+      shadows.style.removeProperty('--shadow-shift');
+      measureIntro();
+    }
+
     configureIntro();
-    window.addEventListener('scroll', updateIntro, { passive: true });
-    window.addEventListener('resize', updateIntro);
+    window.addEventListener('scroll', queueIntro, { passive: true });
+    window.addEventListener('resize', measureIntro);
+    if ('ResizeObserver' in window) {
+      const layout = new ResizeObserver(measureIntro);
+      layout.observe(intro);
+      layout.observe(canvas);
+    }
+    mobile.addEventListener('change', configureIntro);
     motion.addEventListener('change', configureIntro);
 
     const main = document.querySelector('main');
@@ -1250,7 +1308,7 @@
         updateIntro();
         requestAnimationFrame(() => cover.classList.remove('from-gallery'));
       };
-      if (motion.matches && document.startViewTransition) {
+      if (motion.matches && !mobile.matches && document.startViewTransition) {
         thumbnail.style.viewTransitionName = 'chosen-flower';
         const transition = document.startViewTransition(() => {
           thumbnail.style.viewTransitionName = '';
