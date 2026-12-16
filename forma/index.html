@@ -2,7 +2,7 @@
 <html lang="ru">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Форма · Студия авторской флористики</title>
   <link rel="preload" href="assets/Onest.ttf" as="font" type="font/ttf" crossorigin>
   <style>
@@ -422,6 +422,8 @@
       }
     }
     .close { font-size: 28px; min-width: 44px; line-height: 1; }
+    .close:focus { outline: none; }
+    .close:focus-visible { border-radius: 50%; background-color: rgb(81 21 35 / 12%); }
     .bar h2 { overflow-wrap: anywhere; text-wrap: balance; }
     .bar .close { margin-right: -10px; }
     .glass :is(input, select) { color: inherit; }
@@ -501,7 +503,20 @@
       .petal-sharp { --focus-width: clamp(110px, 22svh, 210px); }
       .glass input[type="date"] { max-width: 100%; text-align: left; }
       .glass input::-webkit-date-and-time-value { text-align: left; }
-      .consult { padding-bottom: max(48px, env(safe-area-inset-bottom)); }
+      /* Фон уходит под панели телефона, кнопки остаются в безопасной зоне. */
+      html {
+        background: linear-gradient(#52070a 50%, var(--edge-paper, #f6e9da) 50%);
+      }
+      html:has(main[data-collection="apricot"]) { --edge-paper: #ffe2c9; }
+      html:has(main[data-collection="garden"]) { --edge-paper: #f0efda; }
+      body { background: transparent; }
+      .intro nav {
+        padding-top: max(8px, env(safe-area-inset-top));
+        padding-inline: max(3.5vw, env(safe-area-inset-left)) max(3.5vw, env(safe-area-inset-right));
+      }
+      .bloom { bottom: max(12px, env(safe-area-inset-bottom)); }
+      .consult { padding-bottom: max(12px, env(safe-area-inset-bottom)); }
+      .close { -webkit-tap-highlight-color: transparent; }
     }
     @media (hover: hover) {
       .action:hover { background: #802537; }
@@ -523,7 +538,7 @@
     }
     .cover .browse { position: absolute; top: 10px; right: 2vw; }
     html:has(dialog[open]) { overflow: hidden; }
-    html:has(#gallery[open]) { background-color: var(--gallery-paper); }
+    html:has(#gallery[open]) { background: var(--gallery-paper); }
     #gallery {
       margin: 0;
       padding: 0;
@@ -539,7 +554,11 @@
       overflow: hidden;
       overscroll-behavior: contain;
     }
-    #gallery[open] { display: flex; flex-direction: column; }
+    #gallery[open] {
+      display: flex;
+      flex-direction: column;
+      padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
+    }
     #gallery .shadows { color: #73684f; opacity: .105; }
     .gallery-head {
       display: grid;
